@@ -13,3 +13,6 @@ spring:
       resourceserver:
         jwt:
           jwk-set-uri: http://localhost:0/jwks.json
+eureka:
+  client:
+    enabled: false

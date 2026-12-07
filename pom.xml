@@ -18,6 +18,8 @@
     <description>E-commerce backend built as Spring Boot microservices</description>
 
     <modules>
+        <module>service-registry</module>
+        <module>api-gateway</module>
         <module>user-service</module>
         <module>product-service</module>
     </modules>

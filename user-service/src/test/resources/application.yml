@@ -12,3 +12,6 @@ spring:
       mode: always
   flyway:
     enabled: false
+eureka:
+  client:
+    enabled: false
