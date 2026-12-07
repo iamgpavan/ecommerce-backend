@@ -16,6 +16,11 @@ spring:
       hibernate.jdbc.time_zone: UTC
   flyway:
     enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${JWK_SET_URI:http://localhost:8081/.well-known/jwks.json}
 
 # db (default): own MySQL catalogue. fakestore: proxy https://fakestoreapi.com
 product:
