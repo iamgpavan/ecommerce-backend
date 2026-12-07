@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:order_db;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:0/jwks.json
+  kafka:
+    listener:
+      auto-startup: false
+outbox:
+  poll-interval: 3600000
+orders:
+  expiry-check-interval: 3600000
+eureka:
+  client:
+    enabled: false
