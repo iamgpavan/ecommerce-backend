@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local env / secrets ###
+.env
+*.log
+.DS_Store
+benchmarks/results/*.tmp
