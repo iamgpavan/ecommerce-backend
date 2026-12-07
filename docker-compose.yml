@@ -21,7 +21,8 @@ services:
 
   redis:
     image: redis:7.4-alpine
-    ports: ["6379:6379"]
+    # Set REDIS_HOST_PORT if a local Redis already uses 6379 (services in compose are unaffected).
+    ports: ["${REDIS_HOST_PORT:-6379}:6379"]
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
