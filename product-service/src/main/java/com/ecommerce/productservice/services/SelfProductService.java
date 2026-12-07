@@ -11,7 +11,10 @@ import com.ecommerce.productservice.models.Product;
 import com.ecommerce.productservice.repositories.CategoryRepository;
 import com.ecommerce.productservice.repositories.ProductRepository;
 import com.ecommerce.productservice.repositories.ProductSpecifications;
+import com.ecommerce.productservice.config.CacheConfig;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,7 +31,9 @@ public class SelfProductService implements ProductService {
         this.categoryRepository = categoryRepository;
     }
 
+    /** Read-through cache: hits are served from Redis without touching MySQL. */
     @Override
+    @Cacheable(cacheNames = CacheConfig.PRODUCTS, key = "#id")
     @Transactional(readOnly = true)
     public ProductResponseDto getProductById(Long id) {
         return productRepository.findWithCategoryById(id)
@@ -59,6 +64,7 @@ public class SelfProductService implements ProductService {
     }
 
     @Override
+    @CacheEvict(cacheNames = CacheConfig.PRODUCTS, key = "#id")
     @Transactional
     public ProductResponseDto updateProduct(Long id, ProductRequestDto request) {
         Product product = productRepository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
@@ -67,6 +73,7 @@ public class SelfProductService implements ProductService {
     }
 
     @Override
+    @CacheEvict(cacheNames = CacheConfig.PRODUCTS, key = "#id")
     @Transactional
     public void deleteProduct(Long id) {
         if (!productRepository.existsById(id)) {

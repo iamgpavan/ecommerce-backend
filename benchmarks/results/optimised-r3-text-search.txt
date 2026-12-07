@@ -1,0 +1,43 @@
+This is ApacheBench, Version 2.3 <$Revision: 1923142 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient).....done
+
+
+Server Software:        
+Server Hostname:        localhost
+Server Port:            8082
+
+Document Path:          /products/search?q=speaker&size=20
+Document Length:        4965 bytes
+
+Concurrency Level:      20
+Time taken for tests:   68.724 seconds
+Complete requests:      10000
+Failed requests:        0
+Keep-Alive requests:    0
+Total transferred:      52400000 bytes
+HTML transferred:       49650000 bytes
+Requests per second:    145.51 [#/sec] (mean)
+Time per request:       137.448 [ms] (mean)
+Time per request:       6.872 [ms] (mean, across all concurrent requests)
+Transfer rate:          744.60 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    1   0.3      1       8
+Processing:    45  137  48.1    124     589
+Waiting:       44  136  48.1    124     589
+Total:         45  137  48.2    125     590
+
+Percentage of the requests served within a certain time (ms)
+  50%    125
+  66%    139
+  75%    149
+  80%    158
+  90%    190
+  95%    228
+  98%    295
+  99%    338
+ 100%    590 (longest request)
