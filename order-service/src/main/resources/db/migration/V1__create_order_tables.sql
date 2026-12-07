@@ -23,7 +23,7 @@ CREATE TABLE orders (
     user_email       VARCHAR(255)   NOT NULL,
     status           VARCHAR(20)    NOT NULL,
     total_amount     DECIMAL(12, 2) NOT NULL,
-    currency         CHAR(3)        NOT NULL,
+    currency         VARCHAR(3)     NOT NULL,
     ship_name        VARCHAR(100)   NOT NULL,
     ship_line1       VARCHAR(255)   NOT NULL,
     ship_line2       VARCHAR(255),
