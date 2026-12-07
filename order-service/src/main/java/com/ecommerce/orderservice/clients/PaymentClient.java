@@ -19,7 +19,7 @@ public class PaymentClient {
 
     public PaymentResponse createPayment(CreatePaymentRequest request, String bearerToken) {
         try {
-            return restClient.post().uri("/payments")
+            return restClient.post().uri("/internal/payments")
                     .headers(h -> h.setBearerAuth(bearerToken))
                     .body(request)
                     .retrieve()

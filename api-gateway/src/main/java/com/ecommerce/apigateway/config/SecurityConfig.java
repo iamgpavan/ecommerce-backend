@@ -22,7 +22,7 @@ public class SecurityConfig {
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(ex -> ex
                         .pathMatchers(HttpMethod.OPTIONS).permitAll()
-                        .pathMatchers("/api/auth/**", "/api/payments/webhook/**").permitAll()
+                        .pathMatchers("/api/auth/**", "/api/payments/webhook/**", "/api/payments/mock/**").permitAll()
                         .pathMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**").permitAll()
                         .pathMatchers("/actuator/health/**", "/actuator/info").permitAll()
                         .pathMatchers("/api/**").authenticated()

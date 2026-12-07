@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:payment_db;MODE=MySQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:0/jwks.json
+outbox:
+  poll-interval: 3600000
+payment:
+  gateway: mock
+  public-base-url: http://localhost:8080
+  callback-url: http://localhost:3000/orders
+  razorpay:
+    base-url: http://localhost:0
+    webhook-secret: rzp_test_secret
+  stripe:
+    base-url: http://localhost:0
+    webhook-secret: whsec_test
+    webhook-tolerance-seconds: 300
+eureka:
+  client:
+    enabled: false
